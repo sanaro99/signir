@@ -127,7 +127,8 @@ protocol: `docs/annotation-guide.md`.
 
 ## Where things are
 
-- `README.md`: public overview and current results.
+- `README.md`: plain-language public overview and how the three repos fit together.
+- `docs/user-guide.md`: full status, setup, commands, reproduction steps and limitations.
 - `demo/`: local browser demo (`server.py`, `index.html`, authored `examples.json`). It calls
   `check_pair` live. Keep it outside `signir/` (freezes hash every file in the package) and
   keep its examples authored (rule 4).
