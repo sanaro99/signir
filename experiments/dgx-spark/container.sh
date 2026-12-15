@@ -7,7 +7,12 @@ SIGNIR_CONSTRAINT_ARGS=()
 if [[ -f /results/cpu-constraints.txt ]]; then
   SIGNIR_CONSTRAINT_ARGS=(--constraint /results/cpu-constraints.txt)
 fi
-python3 -m pip install "${SIGNIR_CONSTRAINT_ARGS[@]}" 'spacy==3.8.16' 'lemminflect==0.2.3' \
+# NVIDIA's 26.10 preview bundles CUTLASS 4.8.0.dev0 despite vLLM's 4.7.1 pin.
+SIGNIR_RUNTIME_ARGS=()
+if [[ "$(python3 -c 'from importlib.metadata import version; print(version("vllm"))')" == 0.31.0+88641915.nv26.10.* ]]; then
+  SIGNIR_RUNTIME_ARGS+=('nvidia-cutlass-dsl[cu13]==4.7.1')
+fi
+python3 -m pip install "${SIGNIR_CONSTRAINT_ARGS[@]}" "${SIGNIR_RUNTIME_ARGS[@]}" 'spacy==3.8.16' 'lemminflect==0.2.3' \
   'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
 python3 -m pip check
 if [[ ! -e /results/freeze.json ]]; then
