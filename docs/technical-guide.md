@@ -1,6 +1,7 @@
 # Technical guide
 
-The [README](../README.md) contains installation instructions and runnable examples.
+The [README](../README.md) has the plain-language overview, and the [user guide](user-guide.md) has installation
+instructions and runnable examples.
 This guide describes the runtime, interfaces, and experiment outputs for version 0.2.0.
 
 ## Runtime
