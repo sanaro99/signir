@@ -50,6 +50,22 @@ three-status mode.
 7. Evidence offsets are zero-based, half-open Unicode character positions into the
    unchanged source: `text[start:end] == span.text`.
 
+### Scored missing words (`signir/scorer.py`)
+
+`scorer.load().check_pair(...)` returns the same contract as `compare.check_pair` but differs from
+the shared policy in three checks. `compare.check_pair` itself is unchanged, so frozen experiments
+keep their behavior.
+
+- **Entities and action** are MISSING only when a missing word scores above a fixed cut-off. Otherwise an
+  alarm of the rules becomes UNKNOWN. Adjectives and adverbs are scored too and reported under `entities`.
+  Each check lists its `scores`.
+- **Negation** is MISSING when the English is negative and the gloss has no sign with a negative meaning.
+  An annotated head-shake still counts as negation.
+- **Numbers, roles and added negation** keep the rule answers.
+
+The weights, word counts and dictionaries come from restricted corpora and stay in `private/scorer`
+(or the folder named by `SIGNIR_SCORER`). The result carries the model version in `scorer`.
+
 ## The 2.0 graph
 
 Top level: `version` (`"2.0"`), `language` (`english` or `gloss`), unchanged

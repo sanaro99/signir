@@ -62,6 +62,8 @@ def parser():
     check.add_argument('--english', required=True)
     check.add_argument('--gloss', required=True)
     check.add_argument('--json', action='store_true')
+    check.add_argument('--scored', action='store_true',
+                       help='Score missing words with the local model folder (private/scorer or SIGNIR_SCORER)')
     check.add_argument('--gloss-nmm', default=None,
                        help='Non-manual markers of the translation, e.g. "negation" or "negation=false,topic"')
     check.add_argument('--notation', choices=['asllrp', 'aslg_pc12'], default=None)
@@ -131,7 +133,14 @@ def main(argv=None):
                     exclude_defaults=True)
             print(json.dumps(out, indent=2, ensure_ascii=False))
         elif args.command == 'check':
-            result = check_pair(args.english, args.gloss, parse_nmm(args.gloss_nmm), args.notation)
+            compare_pair = check_pair
+            if args.scored:
+                from .scorer import load
+                model = load()
+                if model is None:
+                    raise ValueError('--scored needs a model folder: private/scorer or SIGNIR_SCORER')
+                compare_pair = model.check_pair
+            result = compare_pair(args.english, args.gloss, parse_nmm(args.gloss_nmm), args.notation)
             print(json.dumps(result, indent=2) if args.json else explain(result))
         elif args.command == 'build-controlled':
             rows = build_fixtures()

@@ -459,7 +459,7 @@ def analyze_token(token, previous=''):
                        or re.search(r'(?:^|-)(?:1|2|3)p(?:-|$)', bare))
     # Names: ns- name signs and fingerspelled candidates.
     if bare.startswith('ns-'):
-        name = re.sub(r'^(?:fs-)?#?', '', bare[3:].lstrip('#'))
+        name = re.sub(r'^(?:nat-)?(?:fs-)?#?', '', bare[3:].lstrip('#'))
         name = lexicon.label_core(name).replace('-', '')
         return {**out, 'kind': 'entity', 'value': 'NAME:' + name, 'core': name, 'concepts': (name.lower(),)}
     if bare.startswith('fs-'):

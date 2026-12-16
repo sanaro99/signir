@@ -37,6 +37,9 @@ MISMATCH is a normal result, not a process failure.
 
 ## Interfaces and evidence
 
+`signir.scorer.load()` returns the scored checker, or None without its private model folder; it needs the
+`scorer` extra (NLTK, WordNet). `signir check --scored` uses it.
+
 `signir.compare.check_pair(english, gloss)` returns two SignIR records and a `checks`
 mapping. The comparator can also compare already extracted records. Each fact has a
 KNOWN/UNKNOWN state, value, supporting spans, and reason. Comparisons additionally
