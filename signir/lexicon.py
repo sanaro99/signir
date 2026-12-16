@@ -29,7 +29,7 @@ def label_core(label):
     t = t.removeprefix('alt.').lstrip('#')
     t = re.sub(r'^[a-z0-9]+:', '', t)
     t = re.sub(r':[a-z0-9/-]+$', '', t)
-    t = re.sub(r'_\d+$', '', t)
+    t = re.sub(r'_\d+\+*$', '', t)  # repetition may follow the variant number: BOOK_2+
     return t.rstrip('+').upper()
 
 

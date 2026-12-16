@@ -65,27 +65,32 @@ It looks at five kinds of facts: **who or what** is involved, the **action**, wh
 | **Missing** | The English says it, but the translation shows no sign of it |
 | **Unknown** | There isn't enough evidence to tell, so it says so instead of guessing |
 
-"Unknown" matters in ASL. A signer can say "not" with just a head-shake, so a missing `NOT` is not proof of a mistake.
+"Unknown" matters in ASL. A signer can say "not" with just a head-shake, so to the fixed rules a missing `NOT` is not
+proof of a mistake. The scored check below does raise an alarm for it, because most written glosses do show the "not".
 
 ## How well does it work?
 
-We took correct translations, planted one mistake in each, and counted how often the tool noticed:
+We took 127 correct translations that were not used to build the tool. It raised an alarm on 9 of them (7%). Then we
+planted 683 mistakes in them, one at a time, and counted how often the tool noticed:
 
 | Planted mistake | Noticed |
 |---|---|
-| Added a "not" | all of them (227 of 227) |
-| Removed a "not" | 84% |
-| Changed a number | 52% |
-| Swapped a person or thing | 51% |
-| Swapped the action | 35% |
-| Reversed who did what to whom | 7% |
+| Added a "not" | all 78 |
+| Removed a "not" | all 8 |
+| Swapped or removed a person or thing | 94% |
+| Swapped the action | 75% |
+| Replaced or removed a random sign | 75% |
+| Reversed who did what to whom | 52% |
+| **All mistakes** | **83%** |
 
-It also raised an alarm on 21% of 588 *correct* translations, or 11% counting only the alarms it was confident about.
-Most of those were false alarms.
+These sentences are short, about 6 words each. On 150 longer and looser translations that we used during development,
+it noticed 44% of the planted mistakes and raised an alarm on 18% of the correct translations. We planted every mistake
+ourselves, so real translator mistakes still need a test with people labeling them.
+See the [full results](reports/scored-words-2026-12-16/README.md).
 
-**Read these as early numbers.** We improved the tool while looking at the same data, so they are probably too kind.
-The fair test is still ahead: 150 translations we have [set aside and never looked at](reports/heldout-v1/README.md),
-to be labeled by people first. See the [full results](reports/false-alarms-2026-11-10/README.md).
+These numbers are for the **scored check**, which decides which missing words deserve an alarm. It needs a small model
+folder that we can't publish, because it was learned from restricted sign language data. Without that folder the tool
+uses its fixed rules alone, which [notice less and raise more false alarms](reports/false-alarms-2026-11-10/README.md).
 
 ## What it doesn't do
 
